@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Plans and free trial</title>
+    <title>StreamHub - Plans and Free Trial</title>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap"
         rel="stylesheet">
     <style>
@@ -465,7 +465,7 @@
         function render(data) {
             content = data.content;
             document.querySelectorAll("[data-t]").forEach(n => n.textContent = content[n.dataset.t] || "");
-            document.title = content.headline || document.title;
+            document.title = content.headline ? "StreamHub - " + content.headline : "StreamHub";
             const list = document.getElementById("plans"), chosen = form.plan.value;
             list.replaceChildren(); form.plan.replaceChildren();
             data.plans.forEach(p => {
