@@ -23,13 +23,15 @@
             color-scheme: light;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
             min-height: 100vh;
             background:
-                radial-gradient(circle at 85% 5%, rgba(91,69,214,.09), transparent 24rem),
+                radial-gradient(circle at 85% 5%, rgba(91, 69, 214, .09), transparent 24rem),
                 var(--bg);
             color: var(--ink);
             font: 16px/1.5 Archivo, system-ui, sans-serif;
@@ -66,10 +68,12 @@
             border-radius: 12px;
             color: white;
             background: linear-gradient(135deg, #745df0, #4432b8);
-            box-shadow: 0 8px 20px rgba(91,69,214,.24);
+            box-shadow: 0 8px 20px rgba(91, 69, 214, .24);
         }
 
-        .brand-mark svg { width: 21px; }
+        .brand-mark svg {
+            width: 21px;
+        }
 
         .trust {
             display: flex;
@@ -85,7 +89,7 @@
             height: 8px;
             border-radius: 50%;
             background: #35b48a;
-            box-shadow: 0 0 0 5px rgba(53,180,138,.1);
+            box-shadow: 0 0 0 5px rgba(53, 180, 138, .1);
         }
 
         .hero {
@@ -95,7 +99,9 @@
             gap: 64px;
         }
 
-        .hero-copy { animation: fade-up .65s .08s ease-out both; }
+        .hero-copy {
+            animation: fade-up .65s .08s ease-out both;
+        }
 
         h1 {
             max-width: 610px;
@@ -106,7 +112,7 @@
             font-stretch: 115%;
         }
 
-        .hero-copy > p {
+        .hero-copy>p {
             max-width: 540px;
             margin: 0;
             color: var(--mute);
@@ -135,22 +141,25 @@
             padding: 22px;
             border: 1px solid var(--line);
             border-radius: 18px;
-            background: rgba(255,255,255,.78);
-            box-shadow: 0 8px 30px rgba(27,35,74,.04);
+            background: rgba(255, 255, 255, .78);
+            box-shadow: 0 8px 30px rgba(27, 35, 74, .04);
             transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
             animation: fade-up .55s ease-out both;
         }
 
-        .plan:nth-child(2) { animation-delay: .08s; }
+        .plan:nth-child(2) {
+            animation-delay: .08s;
+        }
+
         .plan:hover {
             transform: translateY(-4px);
             border-color: #bbb1ee;
-            box-shadow: 0 16px 38px rgba(27,35,74,.09);
+            box-shadow: 0 16px 38px rgba(27, 35, 74, .09);
         }
 
         .plan.selected {
             border-color: var(--accent);
-            box-shadow: 0 14px 34px rgba(91,69,214,.13);
+            box-shadow: 0 14px 34px rgba(91, 69, 214, .13);
         }
 
         .plan-head {
@@ -218,6 +227,130 @@
             margin-top: auto;
         }
 
+        .mac-guide {
+            margin-top: 56px;
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--surface);
+            box-shadow: 0 10px 32px rgba(27, 35, 74, .05);
+            animation: fade-up .6s .12s ease-out both;
+        }
+
+        .devices-section {
+            margin-top: 32px;
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(135deg, #fff, #f8f7ff);
+            box-shadow: 0 10px 32px rgba(27, 35, 74, .05);
+            animation: fade-up .6s .08s ease-out both;
+        }
+
+        .devices-section h2 {
+            margin: 0 0 8px;
+            color: var(--ink);
+            font-size: 1.45rem;
+            letter-spacing: -.03em;
+            text-transform: none;
+        }
+
+        .devices-intro {
+            margin: 0 0 20px;
+            color: var(--mute);
+        }
+
+        .device-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .device-list li {
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--surface);
+            font-size: .86rem;
+            font-weight: 700;
+            transition: transform .2s ease, border-color .2s ease;
+        }
+
+        .device-list li:hover {
+            transform: translateY(-2px);
+            border-color: #bbb1ee;
+        }
+
+        .device-limit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--accent-soft);
+            color: var(--accent-dark);
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .device-limit strong {
+            flex: 0 0 auto;
+            padding: 5px 9px;
+            border-radius: 999px;
+            background: var(--surface);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
+
+        .mac-guide h2 {
+            margin: 0 0 8px;
+            color: var(--ink);
+            font-size: 1.45rem;
+            letter-spacing: -.03em;
+            text-transform: none;
+        }
+
+        .mac-guide-intro {
+            max-width: 720px;
+            margin: 0 0 22px;
+            color: var(--mute);
+        }
+
+        .mac-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .mac-step {
+            padding: 18px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: var(--surface-soft);
+        }
+
+        .mac-step h3 {
+            margin: 0 0 8px;
+            font-size: .96rem;
+        }
+
+        .mac-step p {
+            margin: 0;
+            color: var(--mute);
+            font-size: .86rem;
+        }
+
+        .mac-hint {
+            margin: 16px 0 0;
+            color: var(--mute);
+            font-size: .8rem;
+        }
+
         button {
             min-height: 48px;
             border: 0;
@@ -233,11 +366,18 @@
         button:hover {
             background: var(--accent-dark);
             transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(91,69,214,.18);
+            box-shadow: 0 8px 18px rgba(91, 69, 214, .18);
         }
 
-        button:active { transform: translateY(0) scale(.98); }
-        button:disabled { opacity: .65; cursor: wait; transform: none; }
+        button:active {
+            transform: translateY(0) scale(.98);
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
 
         form {
             position: sticky;
@@ -252,7 +392,7 @@
             animation: fade-left .65s .12s ease-out both;
         }
 
-        form > h2 {
+        form>h2 {
             margin: 0 0 3px;
             color: var(--ink);
             font-size: 1.25rem;
@@ -284,7 +424,7 @@
         .request-toggle label:has(input:checked) {
             background: var(--surface);
             color: var(--ink);
-            box-shadow: 0 3px 12px rgba(27,35,74,.08);
+            box-shadow: 0 3px 12px rgba(27, 35, 74, .08);
         }
 
         .request-toggle input {
@@ -314,16 +454,29 @@
             transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
         }
 
-        textarea { min-height: 82px; resize: vertical; }
-        input:focus, select:focus, textarea:focus {
+        textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
             outline: none;
             border-color: #9487dc;
             background: var(--surface);
-            box-shadow: 0 0 0 4px rgba(91,69,214,.09);
+            box-shadow: 0 0 0 4px rgba(91, 69, 214, .09);
         }
 
-        :focus-visible { outline: 3px solid rgba(91,69,214,.55); outline-offset: 3px; }
-        .hp { position: absolute; left: -9999px; }
+        :focus-visible {
+            outline: 3px solid rgba(91, 69, 214, .55);
+            outline-offset: 3px;
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+        }
 
         #payNote {
             margin: -2px 0 0;
@@ -349,40 +502,204 @@
             font-size: .78rem;
         }
 
-        [hidden] { display: none !important; }
+        [hidden] {
+            display: none !important;
+        }
 
         @keyframes fade-up {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @keyframes fade-down {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         @keyframes fade-left {
-            from { opacity: 0; transform: translateX(18px); }
-            to { opacity: 1; transform: translateX(0); }
+            from {
+                opacity: 0;
+                transform: translateX(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
         @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; gap: 34px; }
-            form { position: relative; top: 0; max-width: 620px; width: 100%; }
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 34px;
+            }
+
+            form {
+                position: relative;
+                top: 0;
+                max-width: 620px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .mac-guide-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 560px) {
-            .page { width: min(100% - 28px, 1120px); padding-top: 20px; }
-            .topbar { margin-bottom: 34px; }
-            .trust { display: none; }
-            h1 { font-size: 3rem; }
-            #plans { grid-template-columns: 1fr; }
-            .plan { min-height: 190px; }
-            form { padding: 18px; border-radius: 18px; }
+            .page {
+                width: min(100% - 32px, 1120px);
+                padding-top: 16px;
+                padding-bottom: 32px;
+            }
+
+            .topbar {
+                margin-bottom: 30px;
+            }
+
+            .trust {
+                display: none;
+            }
+
+            h1 {
+                font-size: clamp(2.55rem, 12vw, 3.25rem);
+            }
+
+            .hero {
+                gap: 28px;
+            }
+
+            .hero-copy > p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                margin-top: 30px;
+            }
+
+            #plans {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .plan {
+                min-height: 0;
+                padding: 18px;
+            }
+
+            form {
+                padding: 18px;
+                border-radius: 18px;
+                gap: 12px;
+                scroll-margin-top: 16px;
+            }
+
+            input,
+            select,
+            textarea {
+                min-width: 0;
+                min-height: 48px;
+                font-size: 16px;
+            }
+
+            .request-toggle label {
+                min-height: 44px;
+                font-size: .82rem;
+            }
+
+            .request-toggle label:focus-within {
+                outline: 3px solid rgba(91, 69, 214, .55);
+                outline-offset: 2px;
+            }
+
+            .mac-guide {
+                margin-top: 28px;
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+
+            .devices-section {
+                margin-top: 20px;
+                padding: 20px 16px;
+                border-radius: 18px;
+            }
+
+            .mac-guide-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .mac-step {
+                padding: 16px;
+            }
+
+            .device-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+
+            .device-list li {
+                min-width: 0;
+                padding: 10px 8px;
+                text-align: center;
+                font-size: .8rem;
+                overflow-wrap: anywhere;
+            }
+
+            .device-limit {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 16px;
+                padding: 13px;
+            }
+
+            footer {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .page {
+                width: calc(100% - 24px);
+            }
+
+            .brand {
+                font-size: 1rem;
+            }
+
+            form {
+                padding: 15px;
+            }
+
+            .request-toggle {
+                gap: 3px;
+                padding: 4px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
+
+            *,
+            *::before,
+            *::after {
                 animation-duration: .01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: .01ms !important;
@@ -396,7 +713,12 @@
         <header class="topbar">
             <div class="brand">
                 <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h10A2.5 2.5 0 0 1 19.5 7v8A2.5 2.5 0 0 1 17 17.5H7A2.5 2.5 0 0 1 4.5 15V7A2.5 2.5 0 0 1 7 4.5Z" stroke="currentColor" stroke-width="1.8"/><path d="m9.5 8 6 3-6 3V8Z" fill="currentColor"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M7 4.5h10A2.5 2.5 0 0 1 19.5 7v8A2.5 2.5 0 0 1 17 17.5H7A2.5 2.5 0 0 1 4.5 15V7A2.5 2.5 0 0 1 7 4.5Z"
+                            stroke="currentColor" stroke-width="1.8" />
+                        <path d="m9.5 8 6 3-6 3V8Z" fill="currentColor" />
+                    </svg>
                 </span>
                 <span>StreamHub</span>
             </div>
@@ -414,21 +736,63 @@
             <form id="form">
                 <h2 data-t="formTitle" id="request"></h2>
                 <div class="request-toggle" aria-label="Request type">
-                    <label><input type="radio" name="type" value="trial" checked><span data-t="trialOption">Free trial</span></label>
-                    <label><input type="radio" name="type" value="buy"><span data-t="buyOption">Buy a plan</span></label>
+                    <label><input type="radio" name="type" value="trial" checked><span data-t="trialOption">Free
+                            trial</span></label>
+                    <label><input type="radio" name="type" value="buy"><span data-t="buyOption">Buy a
+                            plan</span></label>
                 </div>
                 <label id="planRow"><span data-t="planLabel">Plan</span><select name="plan"></select></label>
-                <label><span data-t="nameLabel">Name</span><input name="name" required maxlength="80" autocomplete="name" placeholder="Your name"></label>
-                <label><span data-t="emailLabel">Email</span><input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
-                <label><span data-t="phoneLabel">Phone or WhatsApp</span><input name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+1 555 000 0000"></label>
-                <label><span data-t="notesLabel">Device and notes</span><textarea name="notes" rows="3" maxlength="600" placeholder="What device will you use?"></textarea></label>
+                <label><span data-t="nameLabel">Name</span><input name="name" required maxlength="80"
+                        autocomplete="name" placeholder="Your name"></label>
+                <label><span data-t="emailLabel">Email</span><input name="email" type="email" required maxlength="120"
+                        autocomplete="email" placeholder="you@example.com"></label>
+                <label><span data-t="phoneLabel">Phone or WhatsApp</span><input name="phone" type="tel" maxlength="30"
+                        autocomplete="tel" placeholder="+1 555 000 0000"></label>
+                <label><span data-t="macAddress">MAC Address</span><input name="macAddress" type="text" maxlength="30"
+                        autocomplete="tel" placeholder="01:1E:C2:11:AA:22"></label>
+                <label><span data-t="notesLabel">Device and notes</span><textarea name="notes" rows="3" maxlength="600"
+                        placeholder="What device will you use?"></textarea></label>
                 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <p data-t="paymentNote" id="payNote"></p>
                 <button data-t="sendButton">Send request</button>
                 <p id="status" role="status"></p>
             </form>
         </div>
-        <footer><p data-t="footer"></p></footer>
+        <section class="devices-section" aria-labelledby="devices-title">
+            <h2 id="devices-title">Watch on your favorite device</h2>
+            <p class="devices-intro">StreamHub is supported on a range of popular devices:</p>
+            <ul class="device-list">
+                <li>Android</li>
+                <li>iOS</li>
+                <li>Samsung TV</li>
+                <li>Roku TV</li>
+                <li>Fire TV</li>
+                <li>Fire Stick</li>
+            </ul>
+            <p class="device-limit"><strong>Account limit</strong><span>One account is for use on one device only.</span></p>
+        </section>
+        <section class="mac-guide" aria-labelledby="mac-guide-title">
+            <h2 id="mac-guide-title">How to find your MAC address</h2>
+            <p class="mac-guide-intro">Your MAC address identifies the IPTV app or device for setup. Find it on the same device where you plan to watch.</p>
+            <div class="mac-guide-grid">
+                <article class="mac-step">
+                    <h3>In STBEmu</h3>
+                    <p>Open STBEmu and go to <strong>Settings → Profiles</strong>. Select your profile, then open <strong>Portal settings</strong>. Look for the MAC address field and copy the address shown there.</p>
+                </article>
+                <article class="mac-step">
+                    <h3>On another IPTV device</h3>
+                    <p>Open your IPTV app's settings and look under <strong>Device info</strong>, <strong>About</strong>, or <strong>Network</strong>. Some apps show their own MAC address on the sign-in or setup screen.</p>
+                </article>
+                <article class="mac-step">
+                    <h3>On a TV or streaming box</h3>
+                    <p>Open the device's <strong>Settings → Network</strong> menu and check the connection details. Use the address for the active Wi-Fi or Ethernet connection, as applicable.</p>
+                </article>
+            </div>
+            <p class="mac-hint">Menus can vary by app and device. A MAC address usually looks like <strong>00:1A:2B:3C:4D:5E</strong>. Enter the IPTV app/device address in the request form above, not your router's address.</p>
+        </section>
+        <footer>
+            <p data-t="footer"></p>
+        </footer>
     </main>
     <script>
         // Paste your Apps Script web app URL here. Empty = demo mode.
