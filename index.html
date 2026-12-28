@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plans and free trial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f5f6f8;
+            --card: #fff;
+            --ink: #14203a;
+            --mute: #566079;
+            --line: #d8dce5;
+            --accent: #2545c9;
+            --on: #fff
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                color-scheme: dark;
+                --bg: #0f1729;
+                --card: #18233b;
+                --ink: #eef1f8;
+                --mute: #a6b0c8;
+                --line: #2c3956;
+                --accent: #8ea6ff;
+                --on: #0f1729
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.55 Archivo, system-ui, sans-serif
+        }
+
+        main {
+            max-width: 640px;
+            margin: auto;
+            padding: 40px 20px
+        }
+
+        .keys {
+            display: flex;
+            gap: 6px
+        }
+
+        .keys i {
+            width: 28px;
+            height: 8px;
+            border-radius: 4px;
+            background: #d9362f
+        }
+
+        .keys i:nth-child(2) {
+            background: #1f9d55
+        }
+
+        .keys i:nth-child(3) {
+            background: #e9b308
+        }
+
+        .keys i:nth-child(4) {
+            background: #2563eb
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            line-height: 1.1;
+            font-stretch: 120%;
+            margin: 20px 0 8px
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin: 40px 0 12px
+        }
+
+        p {
+            color: var(--mute);
+            margin: 0 0 8px;
+            white-space: pre-line
+        }
+
+        .plan {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 16px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        .plan strong {
+            font-size: 1.1rem
+        }
+
+        .plan strong em {
+            font-style: normal;
+            font-size: .8rem;
+            color: var(--accent);
+            margin-left: 8px
+        }
+
+        .price {
+            text-align: right;
+            font-weight: 800;
+            font-size: 1.4rem
+        }
+
+        .price small {
+            display: block;
+            font-weight: 400;
+            font-size: .8rem;
+            color: var(--mute)
+        }
+
+        .plan ul {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--mute)
+        }
+
+        .plan button {
+            align-self: end;
+            justify-self: end
+        }
+
+        button {
+            font: inherit;
+            font-weight: 700;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 18px;
+            background: var(--accent);
+            color: var(--on);
+            cursor: pointer
+        }
+
+        button:disabled {
+            opacity: .6
+        }
+
+        form {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 20px;
+            display: grid;
+            gap: 12px
+        }
+
+        label {
+            display: grid;
+            gap: 4px;
+            font-weight: 600
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px
+        }
+
+        footer {
+            margin-top: 32px;
+            font-size: .85rem
+        }
+
+        [hidden] {
+            display: none !important
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1 data-t="headline">Loading…</h1>
+        <p data-t="intro"></p>
+        <h2 data-t="plansTitle"></h2>
+        <div id="plans"></div>
+        <h2 data-t="formTitle" id="request"></h2>
+        <form id="form">
+            <label>Request type
+                <select name="type">
+                    <option value="trial" data-t="trialOption">Free trial</option>
+                    <option value="buy" data-t="buyOption">Buy a plan</option>
+                </select></label>
+            <label id="planRow"><span data-t="planLabel">Plan</span> <select name="plan"></select></label>
+            <label><span data-t="nameLabel">Name</span> <input name="name" required maxlength="80"
+                    autocomplete="name"></label>
+            <label><span data-t="emailLabel">Email</span> <input name="email" type="email" required maxlength="120"
+                    autocomplete="email"></label>
+            <label><span data-t="phoneLabel">Phone or WhatsApp</span> <input name="phone" type="tel" maxlength="30"
+                    autocomplete="tel"></label>
+            <label><span data-t="notesLabel">Device and notes</span> <textarea name="notes" rows="3"
+                    maxlength="600"></textarea></label>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p data-t="paymentNote" id="payNote"></p>
+            <button data-t="sendButton">Send request</button>
+            <p id="status" role="status"></p>
+        </form>
+        <footer>
+            <p data-t="footer"></p>
+        </footer>
+    </main>
+    <script>
+        // Paste your Apps Script web app URL here. Empty = demo mode.
+        const API_URL = "https://script.google.com/macros/s/AKfycbx28fqCgPC_cfHxQsS4-_ZxwR50Le22OA3IFHkfINCEDV5t_LUm63hhGRuZMgVZynyF/exec";
+
+        const DEMO = {
+            content: {
+                "typeLabel": "Request type", "trialOption": "Free trial", "buyOption": "Buy a plan", "planLabel": "Plan", "nameLabel": "Name", "emailLabel": "Email", "phoneLabel": "Phone or WhatsApp", "notesLabel": "Device and notes", "sendButton": "Send request", "chooseButton": "Choose", "sendingMessage": "Sending…", "errorMessage": "Not sent. Please try again.",
+                headline: "Your TV, on any screen", intro: "Pick a plan or try it free first.",
+                plansTitle: "Plans", formTitle: "Request a trial or buy a plan",
+                paymentNote: "No payment now. We’ll reply with payment instructions.",
+                successMessage: "Request sent. We’ll contact you soon.", footer: "Questions? Send us a request above."
+            },
+            plans: [
+                { name: "Monthly", price: "$15", period: "per month", features: ["1 screen", "HD"] },
+                { name: "Yearly", price: "$120", period: "per year", features: ["2 screens", "HD and 4K"], badge: "Best value" }
+            ]
+        };
+
+        const form = document.getElementById("form"), status = document.getElementById("status");
+        let content = DEMO.content;
+
+        function el(tag, text, cls) {
+            const n = document.createElement(tag);
+            if (text) n.textContent = text;
+            if (cls) n.className = cls;
+            return n;
+        }
+        function syncType() {
+            const buy = form.type.value === "buy";
+            document.getElementById("planRow").hidden = !buy;
+            document.getElementById("payNote").hidden = !buy;
+        }
+        function render(data) {
+            content = data.content;
+            document.querySelectorAll("[data-t]").forEach(n => n.textContent = content[n.dataset.t] || "");
+            document.title = content.headline || document.title;
+            const list = document.getElementById("plans"), chosen = form.plan.value;
+            list.replaceChildren(); form.plan.replaceChildren();
+            data.plans.forEach(p => {
+                const row = el("div", "", "plan"), title = el("strong", p.name);
+                if (p.badge) title.append(el("em", p.badge));
+                const price = el("div", p.price, "price"); price.append(el("small", p.period));
+                const ul = el("ul"); p.features.forEach(f => ul.append(el("li", f)));
+                const btn = el("button", content.chooseButton); btn.type = "button";
+                btn.setAttribute("aria-label", content.chooseButton + " " + p.name);
+                btn.onclick = () => {
+                    form.type.value = "buy"; form.plan.value = p.name; syncType();
+                    document.getElementById("request").scrollIntoView(); form.elements.name.focus({ preventScroll: true });
+                };
+                row.append(title, price, ul, btn); list.append(row);
+                form.plan.add(new Option(p.name + " (" + p.price + ")", p.name));
+            });
+            if (data.plans.some(p => p.name === chosen)) form.plan.value = chosen;
+        }
+
+        async function load() {
+            if (!API_URL) return render(DEMO);
+            let cached = null;
+            try { cached = JSON.parse(localStorage.getItem("cfg")); if (cached) render(cached); } catch { }
+            try {
+                const data = await (await fetch(API_URL)).json();
+                render(data);
+                try { localStorage.setItem("cfg", JSON.stringify(data)); } catch { }
+            } catch {
+                if (!cached) document.querySelector("h1").textContent = "Plans couldn’t load. Please refresh.";
+            }
+        }
+
+        form.type.onchange = syncType;
+        form.onsubmit = async e => {
+            e.preventDefault();
+            const btn = e.submitter || form.querySelector("button:not([type])");
+            const body = Object.fromEntries(new FormData(form));
+            if (body.type === "trial") body.plan = "";
+            btn.disabled = true; status.textContent = content.sendingMessage;
+            try {
+                if (API_URL) {
+                    // A string body avoids a CORS preflight, which Apps Script can't answer
+                    const res = await (await fetch(API_URL, { method: "POST", body: JSON.stringify(body) })).json();
+                    if (!res.ok) throw new Error(res.error);
+                    status.textContent = content.successMessage;
+                } else status.textContent = "Demo mode: nothing was sent.";
+                form.reset(); syncType();
+            } catch (err) {
+                status.textContent = content.errorMessage;
+            }
+            btn.disabled = false;
+        };
+
+        syncType(); load();
+    </script>
+</body>
+
+</html>
