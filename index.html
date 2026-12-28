@@ -4,802 +4,243 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>StreamHub - Plans and Free Trial</title>
+    <title>Plans and free trial</title>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap"
         rel="stylesheet">
     <style>
         :root {
-            --bg: #f6f7fb;
-            --surface: #fff;
-            --surface-soft: #f9fafc;
-            --ink: #172033;
-            --mute: #69728a;
-            --line: #e3e6ef;
-            --accent: #5b45d6;
-            --accent-dark: #4732bd;
-            --accent-soft: #efecff;
-            --success: #16876b;
-            --shadow: 0 18px 50px rgba(27, 35, 74, .09);
             color-scheme: light;
+            --bg: #f5f6f8;
+            --card: #fff;
+            --ink: #14203a;
+            --mute: #566079;
+            --line: #d8dce5;
+            --accent: #2545c9;
+            --on: #fff
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root {
+                color-scheme: dark;
+                --bg: #0f1729;
+                --card: #18233b;
+                --ink: #eef1f8;
+                --mute: #a6b0c8;
+                --line: #2c3956;
+                --accent: #8ea6ff;
+                --on: #0f1729
+            }
         }
 
         * {
-            box-sizing: border-box;
+            box-sizing: border-box
         }
 
         body {
             margin: 0;
-            min-height: 100vh;
-            background:
-                radial-gradient(circle at 85% 5%, rgba(91, 69, 214, .09), transparent 24rem),
-                var(--bg);
+            background: var(--bg);
             color: var(--ink);
-            font: 16px/1.5 Archivo, system-ui, sans-serif;
+            font: 16px/1.55 Archivo, system-ui, sans-serif
         }
 
-        .page {
-            width: min(1120px, calc(100% - 40px));
+        main {
+            max-width: 640px;
             margin: auto;
-            padding: 32px 0 48px;
+            padding: 40px 20px
         }
 
-        .topbar {
+        .keys {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 52px;
-            animation: fade-down .6s ease-out both;
+            gap: 6px
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.05rem;
-            font-weight: 800;
-            letter-spacing: -.02em;
-        }
-
-        .brand-mark {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            color: white;
-            background: linear-gradient(135deg, #745df0, #4432b8);
-            box-shadow: 0 8px 20px rgba(91, 69, 214, .24);
-        }
-
-        .brand-mark svg {
-            width: 21px;
-        }
-
-        .trust {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            color: var(--mute);
-            font-size: .82rem;
-            font-weight: 700;
-        }
-
-        .trust-dot {
-            width: 8px;
+        .keys i {
+            width: 28px;
             height: 8px;
-            border-radius: 50%;
-            background: #35b48a;
-            box-shadow: 0 0 0 5px rgba(53, 180, 138, .1);
+            border-radius: 4px;
+            background: #d9362f
         }
 
-        .hero {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 430px;
-            align-items: start;
-            gap: 64px;
+        .keys i:nth-child(2) {
+            background: #1f9d55
         }
 
-        .hero-copy {
-            animation: fade-up .65s .08s ease-out both;
+        .keys i:nth-child(3) {
+            background: #e9b308
+        }
+
+        .keys i:nth-child(4) {
+            background: #2563eb
         }
 
         h1 {
-            max-width: 610px;
-            margin: 0 0 14px;
-            font-size: clamp(2.7rem, 5vw, 4.8rem);
-            line-height: .96;
-            letter-spacing: -.065em;
-            font-stretch: 115%;
-        }
-
-        .hero-copy>p {
-            max-width: 540px;
-            margin: 0;
-            color: var(--mute);
-            font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+            font-size: 2.3rem;
+            line-height: 1.1;
+            font-stretch: 120%;
+            margin: 20px 0 8px
         }
 
         h2 {
-            margin: 38px 0 14px;
-            font-size: .78rem;
-            letter-spacing: .11em;
-            text-transform: uppercase;
-            color: var(--mute);
+            font-size: 1.25rem;
+            margin: 40px 0 12px
         }
 
-        #plans {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
+        p {
+            color: var(--mute);
+            margin: 0 0 8px;
+            white-space: pre-line
         }
 
         .plan {
-            position: relative;
-            min-height: 210px;
-            display: flex;
-            flex-direction: column;
-            padding: 22px;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, .78);
-            box-shadow: 0 8px 30px rgba(27, 35, 74, .04);
-            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-            animation: fade-up .55s ease-out both;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4px 16px;
+            padding: 18px 0;
+            border-top: 1px solid var(--line)
         }
 
-        .plan:nth-child(2) {
-            animation-delay: .08s;
-        }
-
-        .plan:hover {
-            transform: translateY(-4px);
-            border-color: #bbb1ee;
-            box-shadow: 0 16px 38px rgba(27, 35, 74, .09);
-        }
-
-        .plan.selected {
-            border-color: var(--accent);
-            box-shadow: 0 14px 34px rgba(91, 69, 214, .13);
-        }
-
-        .plan-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .plan-name {
-            font-size: 1.05rem;
-            font-weight: 800;
+        .plan strong {
+            font-size: 1.1rem
         }
 
         .plan strong em {
-            padding: 5px 8px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent-dark);
-            font-size: .68rem;
             font-style: normal;
-            white-space: nowrap;
+            font-size: .8rem;
+            color: var(--accent);
+            margin-left: 8px
         }
 
         .price {
-            margin-top: 18px;
-            font-size: 2.15rem;
-            line-height: 1;
+            text-align: right;
             font-weight: 800;
-            letter-spacing: -.05em;
+            font-size: 1.4rem
         }
 
         .price small {
             display: block;
-            margin-top: 7px;
-            color: var(--mute);
-            font-size: .76rem;
-            font-weight: 600;
-            letter-spacing: 0;
+            font-weight: 400;
+            font-size: .8rem;
+            color: var(--mute)
         }
 
         .plan ul {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin: 16px 0 18px;
-            padding: 0;
-            list-style: none;
-        }
-
-        .plan li {
-            color: var(--mute);
-            font-size: .78rem;
-        }
-
-        .plan li::before {
-            content: "✓";
-            margin-right: 5px;
-            color: var(--success);
-            font-weight: 800;
+            margin: 0;
+            padding-left: 18px;
+            color: var(--mute)
         }
 
         .plan button {
-            width: 100%;
-            margin-top: auto;
-        }
-
-        .mac-guide {
-            margin-top: 56px;
-            padding: 30px;
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            background: var(--surface);
-            box-shadow: 0 10px 32px rgba(27, 35, 74, .05);
-            animation: fade-up .6s .12s ease-out both;
-        }
-
-        .devices-section {
-            margin-top: 32px;
-            padding: 30px;
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            background: linear-gradient(135deg, #fff, #f8f7ff);
-            box-shadow: 0 10px 32px rgba(27, 35, 74, .05);
-            animation: fade-up .6s .08s ease-out both;
-        }
-
-        .devices-section h2 {
-            margin: 0 0 8px;
-            color: var(--ink);
-            font-size: 1.45rem;
-            letter-spacing: -.03em;
-            text-transform: none;
-        }
-
-        .devices-intro {
-            margin: 0 0 20px;
-            color: var(--mute);
-        }
-
-        .device-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .device-list li {
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: var(--surface);
-            font-size: .86rem;
-            font-weight: 700;
-            transition: transform .2s ease, border-color .2s ease;
-        }
-
-        .device-list li:hover {
-            transform: translateY(-2px);
-            border-color: #bbb1ee;
-        }
-
-        .device-limit {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 22px 0 0;
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: var(--accent-soft);
-            color: var(--accent-dark);
-            font-size: .9rem;
-            font-weight: 700;
-        }
-
-        .device-limit strong {
-            flex: 0 0 auto;
-            padding: 5px 9px;
-            border-radius: 999px;
-            background: var(--surface);
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-        }
-
-        .mac-guide h2 {
-            margin: 0 0 8px;
-            color: var(--ink);
-            font-size: 1.45rem;
-            letter-spacing: -.03em;
-            text-transform: none;
-        }
-
-        .mac-guide-intro {
-            max-width: 720px;
-            margin: 0 0 22px;
-            color: var(--mute);
-        }
-
-        .mac-guide-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .mac-step {
-            padding: 18px;
-            border: 1px solid var(--line);
-            border-radius: 15px;
-            background: var(--surface-soft);
-        }
-
-        .mac-step h3 {
-            margin: 0 0 8px;
-            font-size: .96rem;
-        }
-
-        .mac-step p {
-            margin: 0;
-            color: var(--mute);
-            font-size: .86rem;
-        }
-
-        .mac-hint {
-            margin: 16px 0 0;
-            color: var(--mute);
-            font-size: .8rem;
+            align-self: end;
+            justify-self: end
         }
 
         button {
-            min-height: 48px;
-            border: 0;
-            border-radius: 11px;
-            background: var(--accent);
-            color: #fff;
             font: inherit;
-            font-weight: 800;
-            cursor: pointer;
-            transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
-        }
-
-        button:hover {
-            background: var(--accent-dark);
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(91, 69, 214, .18);
-        }
-
-        button:active {
-            transform: translateY(0) scale(.98);
+            font-weight: 700;
+            border: 0;
+            border-radius: 6px;
+            padding: 10px 18px;
+            background: var(--accent);
+            color: var(--on);
+            cursor: pointer
         }
 
         button:disabled {
-            opacity: .65;
-            cursor: wait;
-            transform: none;
+            opacity: .6
         }
 
         form {
-            position: sticky;
-            top: 24px;
-            display: grid;
-            gap: 13px;
-            padding: 25px;
+            background: var(--card);
             border: 1px solid var(--line);
-            border-radius: 22px;
-            background: var(--surface);
-            box-shadow: var(--shadow);
-            animation: fade-left .65s .12s ease-out both;
-        }
-
-        form>h2 {
-            margin: 0 0 3px;
-            color: var(--ink);
-            font-size: 1.25rem;
-            letter-spacing: -.025em;
-            text-transform: none;
-        }
-
-        .request-toggle {
+            border-radius: 10px;
+            padding: 20px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            padding: 5px;
-            border-radius: 12px;
-            background: var(--surface-soft);
-            border: 1px solid var(--line);
-        }
-
-        .request-toggle label {
-            margin: 0;
-            min-height: 40px;
-            display: grid;
-            place-items: center;
-            border-radius: 8px;
-            color: var(--mute);
-            cursor: pointer;
-            transition: all .2s ease;
-        }
-
-        .request-toggle label:has(input:checked) {
-            background: var(--surface);
-            color: var(--ink);
-            box-shadow: 0 3px 12px rgba(27, 35, 74, .08);
-        }
-
-        .request-toggle input {
-            position: absolute;
-            opacity: 0;
+            gap: 12px
         }
 
         label {
             display: grid;
-            gap: 6px;
-            font-size: .78rem;
-            font-weight: 800;
+            gap: 4px;
+            font-weight: 600
         }
 
         input,
         select,
         textarea {
-            width: 100%;
-            min-height: 48px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--surface-soft);
-            color: var(--ink);
             font: inherit;
-            font-size: .92rem;
-            padding: 11px 12px;
-            transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
-        }
-
-        textarea {
-            min-height: 82px;
-            resize: vertical;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #9487dc;
-            background: var(--surface);
-            box-shadow: 0 0 0 4px rgba(91, 69, 214, .09);
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--ink)
         }
 
         :focus-visible {
-            outline: 3px solid rgba(91, 69, 214, .55);
-            outline-offset: 3px;
+            outline: 3px solid var(--accent);
+            outline-offset: 2px
         }
 
         .hp {
             position: absolute;
-            left: -9999px;
-        }
-
-        #payNote {
-            margin: -2px 0 0;
-            padding: 10px 12px;
-            border-radius: 9px;
-            background: var(--accent-soft);
-            color: var(--accent-dark);
-            font-size: .76rem;
-        }
-
-        #status {
-            min-height: 20px;
-            margin: -2px 0 0;
-            text-align: center;
-            color: var(--success);
-            font-size: .82rem;
-            font-weight: 700;
+            left: -9999px
         }
 
         footer {
-            margin-top: 48px;
-            color: var(--mute);
-            font-size: .78rem;
+            margin-top: 32px;
+            font-size: .85rem
         }
 
         [hidden] {
-            display: none !important;
-        }
-
-        @keyframes fade-up {
-            from {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fade-down {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fade-left {
-            from {
-                opacity: 0;
-                transform: translateX(18px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 34px;
-            }
-
-            form {
-                position: relative;
-                top: 0;
-                max-width: 620px;
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 760px) {
-            .mac-guide-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 560px) {
-            .page {
-                width: min(100% - 32px, 1120px);
-                padding-top: 16px;
-                padding-bottom: 32px;
-            }
-
-            .topbar {
-                margin-bottom: 30px;
-            }
-
-            .trust {
-                display: none;
-            }
-
-            h1 {
-                font-size: clamp(2.55rem, 12vw, 3.25rem);
-            }
-
-            .hero {
-                gap: 28px;
-            }
-
-            .hero-copy > p {
-                font-size: 1rem;
-            }
-
-            h2 {
-                margin-top: 30px;
-            }
-
-            #plans {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .plan {
-                min-height: 0;
-                padding: 18px;
-            }
-
-            form {
-                padding: 18px;
-                border-radius: 18px;
-                gap: 12px;
-                scroll-margin-top: 16px;
-            }
-
-            input,
-            select,
-            textarea {
-                min-width: 0;
-                min-height: 48px;
-                font-size: 16px;
-            }
-
-            .request-toggle label {
-                min-height: 44px;
-                font-size: .82rem;
-            }
-
-            .request-toggle label:focus-within {
-                outline: 3px solid rgba(91, 69, 214, .55);
-                outline-offset: 2px;
-            }
-
-            .mac-guide {
-                margin-top: 28px;
-                padding: 20px 16px;
-                border-radius: 18px;
-            }
-
-            .devices-section {
-                margin-top: 20px;
-                padding: 20px 16px;
-                border-radius: 18px;
-            }
-
-            .mac-guide-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .mac-step {
-                padding: 16px;
-            }
-
-            .device-list {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-
-            .device-list li {
-                min-width: 0;
-                padding: 10px 8px;
-                text-align: center;
-                font-size: .8rem;
-                overflow-wrap: anywhere;
-            }
-
-            .device-limit {
-                align-items: flex-start;
-                flex-direction: column;
-                gap: 8px;
-                margin-top: 16px;
-                padding: 13px;
-            }
-
-            footer {
-                margin-top: 30px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            .page {
-                width: calc(100% - 24px);
-            }
-
-            .brand {
-                font-size: 1rem;
-            }
-
-            form {
-                padding: 15px;
-            }
-
-            .request-toggle {
-                gap: 3px;
-                padding: 4px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: .01ms !important;
-            }
+            display: none !important
         }
     </style>
 </head>
 
 <body>
-    <main class="page">
-        <header class="topbar">
-            <div class="brand">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M7 4.5h10A2.5 2.5 0 0 1 19.5 7v8A2.5 2.5 0 0 1 17 17.5H7A2.5 2.5 0 0 1 4.5 15V7A2.5 2.5 0 0 1 7 4.5Z"
-                            stroke="currentColor" stroke-width="1.8" />
-                        <path d="m9.5 8 6 3-6 3V8Z" fill="currentColor" />
-                    </svg>
-                </span>
-                <span>StreamHub</span>
-            </div>
-            <div class="trust"><span class="trust-dot"></span><span>No payment required</span></div>
-        </header>
-
-        <div class="hero">
-            <section class="hero-copy">
-                <h1 data-t="headline">Loading…</h1>
-                <p data-t="intro"></p>
-                <h2 data-t="plansTitle"></h2>
-                <div id="plans"></div>
-            </section>
-
-            <form id="form">
-                <h2 data-t="formTitle" id="request"></h2>
-                <div class="request-toggle" aria-label="Request type">
-                    <label><input type="radio" name="type" value="trial" checked><span data-t="trialOption">Free
-                            trial</span></label>
-                    <label><input type="radio" name="type" value="buy"><span data-t="buyOption">Buy a
-                            plan</span></label>
-                </div>
-                <label id="planRow"><span data-t="planLabel">Plan</span><select name="plan"></select></label>
-                <label><span data-t="nameLabel">Name</span><input name="name" required maxlength="80"
-                        autocomplete="name" placeholder="Your name"></label>
-                <label><span data-t="emailLabel">Email</span><input name="email" type="email" required maxlength="120"
-                        autocomplete="email" placeholder="you@example.com"></label>
-                <label><span data-t="phoneLabel">Phone or WhatsApp</span><input name="phone" type="tel" maxlength="30"
-                        autocomplete="tel" placeholder="+1 555 000 0000"></label>
-                <label><span data-t="macAddress">MAC Address</span><input name="macAddress" type="text" maxlength="30"
-                        autocomplete="tel" placeholder="01:1E:C2:11:AA:22"></label>
-                <label><span data-t="notesLabel">Device and notes</span><textarea name="notes" rows="3" maxlength="600"
-                        placeholder="What device will you use?"></textarea></label>
-                <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <p data-t="paymentNote" id="payNote"></p>
-                <button data-t="sendButton">Send request</button>
-                <p id="status" role="status"></p>
-            </form>
-        </div>
-        <section class="devices-section" aria-labelledby="devices-title">
-            <h2 id="devices-title">Watch on your favorite device</h2>
-            <p class="devices-intro">StreamHub is supported on a range of popular devices:</p>
-            <ul class="device-list">
-                <li>Android</li>
-                <li>iOS</li>
-                <li>Samsung TV</li>
-                <li>Roku TV</li>
-                <li>Fire TV</li>
-                <li>Fire Stick</li>
-            </ul>
-            <p class="device-limit"><strong>Account limit</strong><span>One account is for use on one device only.</span></p>
-        </section>
-        <section class="mac-guide" aria-labelledby="mac-guide-title">
-            <h2 id="mac-guide-title">How to find your MAC address</h2>
-            <p class="mac-guide-intro">Your MAC address identifies the IPTV app or device for setup. Find it on the same device where you plan to watch.</p>
-            <div class="mac-guide-grid">
-                <article class="mac-step">
-                    <h3>In STBEmu</h3>
-                    <p>Open STBEmu and go to <strong>Settings → Profiles</strong>. Select your profile, then open <strong>Portal settings</strong>. Look for the MAC address field and copy the address shown there.</p>
-                </article>
-                <article class="mac-step">
-                    <h3>On another IPTV device</h3>
-                    <p>Open your IPTV app's settings and look under <strong>Device info</strong>, <strong>About</strong>, or <strong>Network</strong>. Some apps show their own MAC address on the sign-in or setup screen.</p>
-                </article>
-                <article class="mac-step">
-                    <h3>On a TV or streaming box</h3>
-                    <p>Open the device's <strong>Settings → Network</strong> menu and check the connection details. Use the address for the active Wi-Fi or Ethernet connection, as applicable.</p>
-                </article>
-            </div>
-            <p class="mac-hint">Menus can vary by app and device. A MAC address usually looks like <strong>00:1A:2B:3C:4D:5E</strong>. Enter the IPTV app/device address in the request form above, not your router's address.</p>
-        </section>
+    <main>
+        <div class="keys" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1 data-t="headline">Loading…</h1>
+        <p data-t="intro"></p>
+        <div id="extra"></div>
+        <h2 data-t="plansTitle"></h2>
+        <div id="plans"></div>
+        <h2 data-t="formTitle" id="request"></h2>
+        <form id="form">
+            <label>Request type
+                <select name="type">
+                    <option value="trial" data-t="trialOption">Free trial</option>
+                    <option value="buy" data-t="buyOption">Buy a plan</option>
+                </select></label>
+            <label id="planRow"><span data-t="planLabel">Plan</span> <select name="plan"></select></label>
+            <label><span data-t="nameLabel">Name</span> <input name="name" required maxlength="80"
+                    autocomplete="name"></label>
+            <label><span data-t="emailLabel">Email</span> <input name="email" type="email" required maxlength="120"
+                    autocomplete="email"></label>
+            <label><span data-t="phoneLabel">Phone or WhatsApp</span> <input name="phone" type="tel" maxlength="30"
+                    autocomplete="tel"></label>
+            <label><span data-t="macLabel">MAC address (optional)</span>
+                <input name="mac" maxlength="17" placeholder="00:1A:79:AB:CD:EF"
+                    pattern="\s*([0-9A-Fa-f]{2}[:\-]?){5}[0-9A-Fa-f]{2}\s*"
+                    title="12 characters using 0-9 and A-F, such as 00:1A:79:AB:CD:EF"></label>
+            <label><span data-t="notesLabel">Device and notes</span> <textarea name="notes" rows="3"
+                    maxlength="600"></textarea></label>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p data-t="paymentNote" id="payNote"></p>
+            <button data-t="sendButton">Send request</button>
+            <p id="status" role="status"></p>
+        </form>
         <footer>
             <p data-t="footer"></p>
         </footer>
     </main>
     <script>
         // Paste your Apps Script web app URL here. Empty = demo mode.
-        const API_URL = "https://script.google.com/macros/s/AKfycbzNB5ColmUv6T6THNf9mtCXe-DMbiabsyhLg1g_MaMQfljxFanjbkAXgolbgcRSplDN/exec";
+        const API_URL = "https://script.google.com/macros/s/AKfycbx28fqCgPC_cfHxQsS4-_ZxwR50Le22OA3IFHkfINCEDV5t_LUm63hhGRuZMgVZynyF/exec";
 
         const DEMO = {
             content: {
+                "macLabel": "MAC address (optional)",
                 "typeLabel": "Request type", "trialOption": "Free trial", "buyOption": "Buy a plan", "planLabel": "Plan", "nameLabel": "Name", "emailLabel": "Email", "phoneLabel": "Phone or WhatsApp", "notesLabel": "Device and notes", "sendButton": "Send request", "chooseButton": "Choose", "sendingMessage": "Sending…", "errorMessage": "Not sent. Please try again.",
                 headline: "Your TV, on any screen", intro: "Pick a plan or try it free first.",
                 plansTitle: "Plans", formTitle: "Request a trial or buy a plan",
@@ -829,27 +270,27 @@
         function render(data) {
             content = data.content;
             document.querySelectorAll("[data-t]").forEach(n => n.textContent = content[n.dataset.t] || "");
-            document.title = content.headline ? "StreamHub - " + content.headline : "StreamHub";
+            document.title = content.headline || document.title;
+            const extra = document.getElementById("extra");
+            extra.replaceChildren();
+            Object.entries(content).forEach(([key, value]) => {
+                if (!key || !value || key in DEMO.content) return;
+                extra.append(el(key.endsWith("Title") ? "h2" : "p", value));
+            });
             const list = document.getElementById("plans"), chosen = form.plan.value;
             list.replaceChildren(); form.plan.replaceChildren();
             data.plans.forEach(p => {
-                const row = el("div", "", "plan"), head = el("div", "", "plan-head");
-                const title = el("strong", p.name, "plan-name");
+                const row = el("div", "", "plan"), title = el("strong", p.name);
                 if (p.badge) title.append(el("em", p.badge));
-                head.append(title);
                 const price = el("div", p.price, "price"); price.append(el("small", p.period));
                 const ul = el("ul"); p.features.forEach(f => ul.append(el("li", f)));
                 const btn = el("button", content.chooseButton); btn.type = "button";
                 btn.setAttribute("aria-label", content.chooseButton + " " + p.name);
                 btn.onclick = () => {
-                    form.querySelector('input[value="buy"]').checked = true;
-                    form.plan.value = p.name; syncType();
-                    list.querySelectorAll(".plan").forEach(card => card.classList.remove("selected"));
-                    row.classList.add("selected");
-                    document.getElementById("request").scrollIntoView({ behavior: "smooth", block: "start" });
-                    setTimeout(() => form.elements.name.focus({ preventScroll: true }), 350);
+                    form.type.value = "buy"; form.plan.value = p.name; syncType();
+                    document.getElementById("request").scrollIntoView(); form.elements.name.focus({ preventScroll: true });
                 };
-                row.append(head, price, ul, btn); list.append(row);
+                row.append(title, price, ul, btn); list.append(row);
                 form.plan.add(new Option(p.name + " (" + p.price + ")", p.name));
             });
             if (data.plans.some(p => p.name === chosen)) form.plan.value = chosen;
@@ -868,9 +309,7 @@
             }
         }
 
-        form.addEventListener("change", e => {
-            if (e.target.name === "type") syncType();
-        });
+        form.type.onchange = syncType;
         form.onsubmit = async e => {
             e.preventDefault();
             const btn = e.submitter || form.querySelector("button:not([type])");
